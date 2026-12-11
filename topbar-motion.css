@@ -1,0 +1,79 @@
+/* Fixed top navigation, manual collapse only. */
+#topbar{left:12px;right:12px;width:auto;max-width:none;height:60px;gap:10px;padding:0 12px;transition:none;overflow:visible}
+#topbar .tb-menu{display:grid;flex:none;box-shadow:none}
+#topbar .tb-panel{min-width:0;overflow:hidden;opacity:1;transition:opacity .22s,transform .32s cubic-bezier(.2,1.15,.4,1);transform-origin:left center}
+#topbar nav.dock{position:relative;justify-content:flex-start;overflow-x:auto;overflow-y:hidden;scrollbar-width:thin;min-height:46px;gap:5px;padding:3px;isolation:isolate}
+#topbar nav.dock button,#topbar nav.dock .dk-sb{display:flex;justify-content:center;align-items:center;gap:0;width:auto;min-width:38px;height:38px;padding:0 8px;border:0;box-shadow:none;background:transparent;transform:none;color:var(--sub);border-radius:999px;z-index:1}
+#topbar nav.dock button.active{color:var(--ink);gap:6px}
+#topbar nav.dock button.active::after{display:none}
+#topbar nav.dock .dk-lbl{position:static;clip:auto;width:0;height:auto;opacity:0;overflow:hidden;white-space:nowrap;font-size:12px;transition:width .3s cubic-bezier(.2,1.15,.4,1),opacity .2s}
+#topbar nav.dock button.active .dk-lbl{width:auto;opacity:1}
+#topbar .jh-nav-highlight{position:absolute;left:0;top:3px;height:38px;border-radius:999px;background:color-mix(in srgb,var(--accent) 20%,var(--card));pointer-events:none;z-index:0}
+#topbar .tb-tools{gap:5px;flex-wrap:nowrap;overflow-x:auto;max-width:48%;scrollbar-width:thin}
+#topbar.jh-collapsed .tb-panel{opacity:0;transform:scaleX(.94);visibility:hidden;pointer-events:none}
+#topbar.jh-collapsed .tb-menu svg{transform:rotate(90deg)}
+#topbar.jh-collapsed{right:auto;width:auto;max-width:calc(100% - 24px)}
+#topbar.jh-collapsed .tb-panel{position:absolute;width:0;max-width:0}
+#app::before{height:88px}
+@media(max-width:760px){#topbar{height:58px;gap:6px;padding:0 7px}#topbar h2,#topbar .brand-logo{display:none}#topbar .tb-panel{flex-direction:column;align-items:stretch;gap:2px}#topbar:not(.jh-collapsed){height:100px}#topbar .tb-tools{max-width:100%;min-height:35px}#topbar nav.dock{flex:none;min-height:42px}#app::before{height:126px}#topbar.jh-collapsed{height:58px}}
+@media(prefers-reduced-motion:reduce){#topbar *,#topbar{transition:none!important;animation:none!important}}
+
+/* Responsive overflow menus: no horizontal scrollbars. */
+#topbar:not(.jh-collapsed){height:60px;gap:clamp(4px,1vw,10px)}
+#topbar:not(.jh-collapsed) .tb-panel{flex-direction:row;align-items:center;overflow:visible;gap:6px;min-width:0}
+#topbar nav.dock,#topbar .tb-tools{position:relative;overflow:visible;scrollbar-width:none;flex-wrap:nowrap;min-width:42px;justify-content:flex-start}
+#topbar nav.dock{flex:1 1 0;isolation:auto}
+#topbar .tb-tools{flex:0 1 auto;max-width:48%;padding:0;min-height:40px}
+#topbar nav.dock>*,#topbar .tb-tools>*{flex-shrink:0;margin-left:0;margin-right:0}
+#topbar .tb-tools>button,#topbar .tb-tools>.who{white-space:nowrap;width:auto;min-width:32px;height:auto;min-height:32px}
+#topbar .tb-tools>.who{max-width:140px;overflow:hidden;text-overflow:ellipsis}
+#topbar .jh-more{display:grid!important;place-items:center;flex:none;width:38px!important;min-width:38px!important;height:38px!important;padding:0!important;border:1px solid var(--line)!important;background:var(--card)!important;color:var(--ink)!important;border-radius:12px!important;font-size:22px!important;line-height:1;cursor:pointer}
+#topbar .jh-more[hidden],#topbar .jh-overflow[hidden]{display:none!important}
+#topbar .jh-overflow{position:absolute;top:calc(100% + 12px);right:0;width:max-content;min-width:180px;max-width:min(280px,calc(100vw - 24px));max-height:65vh;overflow:auto;display:flex;flex-direction:column;align-items:stretch;gap:5px;padding:8px;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:16px;box-shadow:0 14px 40px #0004;z-index:100;animation:jh-drop .2s ease-out}
+#topbar nav.dock .jh-overflow{right:auto;left:0}
+#topbar .jh-overflow>button:not(.hide),#topbar .jh-overflow>.dk-sb{display:flex;align-items:center;justify-content:flex-start;gap:10px;width:100%;height:auto;min-height:40px;padding:8px 10px;font-size:13px;white-space:normal;border-radius:10px}
+#topbar nav.dock .jh-overflow .dk-lbl{width:auto;height:auto;opacity:1;clip:auto;overflow:visible}
+#topbar nav.dock .jh-overflow .dk-sb::after{content:attr(aria-label)}
+#topbar nav.dock .jh-overflow button.active{background:color-mix(in srgb,var(--accent) 20%,var(--card))}
+#topbar .jh-overflow .who:not(:empty){display:block;white-space:normal;overflow-wrap:anywhere}
+#topbar .jh-overflow .zoomctl{justify-content:center;padding:6px}
+#topbar .jh-overflow .dk-sep{display:none}
+#topbar .jh-overflow button[data-badge]::before{top:4px;right:4px}
+#topbar .jh-overflow .hide{display:none!important}
+@keyframes jh-drop{from{opacity:0;transform:translateY(-8px) scale(.98)}to{opacity:1;transform:none}}
+#app::before{height:88px}
+@media(max-width:1000px){#topbar nav.dock>button.active .dk-lbl{width:0;opacity:0}#topbar h2{font-size:14px}}
+@media(max-width:760px){#topbar:not(.jh-collapsed){height:58px}#topbar .tb-tools{max-width:50%}#topbar nav.dock{flex:1 1 0}#app::before{height:82px}}
+@media(prefers-reduced-motion:reduce){#topbar .jh-overflow{animation:none}}
+/* Priority layout: primary navigation owns its natural width; tools get the remainder. */
+#topbar:not(.jh-collapsed){width:auto;left:12px;right:12px;box-sizing:border-box;height:auto;min-height:60px;padding:6px 10px;gap:8px}
+#topbar:not(.jh-collapsed) .tb-panel{flex:1 1 0;min-width:0;gap:6px}
+#topbar nav.dock{flex:0 0 auto;width:max-content;min-width:0;max-width:none;gap:4px;overflow:visible}
+#topbar .tb-tools{flex:1 1 0;min-width:38px;max-width:none;justify-content:flex-end;gap:5px}
+#topbar nav.dock>button.hide{display:none!important}
+#topbar .tb-tools>.hide{display:none!important}
+#topbar .tb-tools>.who:empty{display:none}
+#topbar .jh-overflow{right:0;left:auto;overscroll-behavior:contain;max-height:60dvh}
+#topbar .jh-overflow .zoomctl{display:flex}
+#topbar .jh-overflow .who{max-width:none}
+@media(max-width:1250px){#topbar .brand-logo{display:none}#topbar nav.dock>button.active .dk-lbl{width:0;opacity:0}}
+@media(max-width:1050px){#topbar h2{display:none}}
+@media(max-width:760px){
+ #topbar:not(.jh-collapsed){left:6px;right:6px;padding:5px;gap:4px;align-items:flex-start;min-height:54px}
+ #topbar:not(.jh-collapsed) .tb-panel{flex-wrap:wrap;gap:3px;align-items:center}
+ #topbar nav.dock{flex:0 1 auto;width:auto;max-width:100%;flex-wrap:wrap;gap:2px;padding:2px;min-height:40px}
+ #topbar nav.dock>button,#topbar nav.dock>.dk-sb{width:36px;min-width:36px;height:36px;padding:0}
+ #topbar .tb-menu{width:36px;height:36px;margin-top:2px}
+ #topbar .tb-tools{flex:1 1 38px;min-height:36px;max-width:none}
+ #topbar .jh-nav-highlight{display:none}
+ #topbar nav.dock>button.active{background:color-mix(in srgb,var(--accent) 20%,var(--card))}
+ #topbar nav.dock .dk-sep{display:none}
+ #app>main{min-width:0;padding-left:10px;padding-right:10px}
+ #app .grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,var(--grid-col,156px)),1fr));gap:8px;transition:none}
+ #app .card{transition:none;box-shadow:none}
+ .studio-bottom{padding-bottom:max(5px,env(safe-area-inset-bottom));gap:2px}
+ .studio-bottom button{min-width:0;padding:6px 4px}
+}
+#app::before{height:var(--jh-header-space,88px)}
+.dk-spot{top:var(--jh-header-space,88px)}
+.studio-side{top:var(--jh-header-space,88px)}

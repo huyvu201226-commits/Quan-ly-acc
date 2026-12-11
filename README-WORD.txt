@@ -1,0 +1,2 @@
+J-HUSH Word Only
+Upload the contents of this ZIP to the existing GitHub Pages publish folder. Keep your current firebase-config.js if it differs. Remove old ai-import.js, vision.js, ai_names.json, reference-index.json from the repository if present. No Cloudflare or Gemini required. Use the Word import button. Each record: image, Ma acc, Gia, Ten. Review before saving. Existing Firebase data is not migrated or deleted.
