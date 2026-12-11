@@ -1,0 +1,13 @@
+J-HUSH V3.2 - ban va logo doc lap
+1. Sao luu GitHub va worker.js hien tai. Giai nen vao thu muc du an, giu nguyen wrangler.toml va secrets.
+2. CMD: cd /d "%USERPROFILE%\Downloads\J-HUSH-V3.1-Auto-Price\push-worker"
+   npm ci
+   npx wrangler d1 execute j-hush-push-db --remote --file=icon-schema.sql
+   npx wrangler secret put ICON_ADMIN_TOKEN
+   npx wrangler deploy
+   curl https://j-hush-push.huyvu201226.workers.dev/app-icon/meta
+3. Upload 7 tep o goc len GitHub Pages; khong upload node_modules, secrets.
+4. Admin tong > Tuy chinh trang > Bieu tuong ung dung (rieng), chon anh, nhap ICON_ADMIN_TOKEN va luu.
+5. Logo web van dung Firebase theme.logo; icon ung dung dung D1, khong tu chuyen appIcon cu: chon lai anh mot lan.
+6. PWA da cai co the can cai lai; kiem tra push sau khi cai lai.
+Gioi han: chua test live, chua doi Firebase Auth/Rules, chua xu ly xung dot theme dong thoi, manifest tinh URL on dinh, OS quyet dinh cap nhat.
