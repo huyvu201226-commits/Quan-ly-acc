@@ -1,0 +1,22 @@
+:root:not([data-theme-custom]){--bg:#f1f5fb;--card:#fff;--ink:#101827;--sub:#52647b;--line:#dce5f0;--line-soft:#e8eef6;--accent:#365574;--accent-ink:#fff;--blue:#42617f;--edit:#42617f;--blue-grad:linear-gradient(135deg,#52718f,#304963);--r-l:20px}
+:root[data-theme=dark]:not([data-theme-custom]){--bg:#090d15;--card:#131b29;--ink:#f4f7ff;--sub:#a0b0c8;--line:#27364c;--line-soft:#202b3d;--accent:#6586a5;--accent-ink:#fff;--edit:#a4bed5;--blue:#6586a5}
+.jh-hero,.studio-hero{background:linear-gradient(115deg,#192b3d,#304b65 70%,#48637d);color:white;border-radius:24px;padding:clamp(20px,4vw,36px);position:relative;overflow:hidden}.studio-hero{margin:0 0 22px}.studio-hero h1{font-size:clamp(25px,4vw,42px);letter-spacing:-.04em;margin:10px 0}.studio-hero p{color:#dce5ed;margin:0 0 18px}.studio-hero small{letter-spacing:.16em}.studio-hero button,.studio-side button,.studio-bottom button{font:inherit;border:0;cursor:pointer}.studio-hero button{background:white;color:#304b65;padding:12px 18px;border-radius:12px;font-weight:700}.studio-side,.studio-bottom{display:none}.jh-tools .jh-start,.jh-tools .jh-save{background:var(--blue);color:white}.jh-panel progress{accent-color:var(--blue)}.fab{box-shadow:0 8px 28px #36557455}.card{border-radius:18px}.card:hover{box-shadow:var(--shadow-2)}.authscreen .box{border-radius:28px}.studio-vision{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:12px;background:var(--bg);border-radius:12px}.studio-vision button{padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}
+@media(min-width:1000px){#app::before{height:82px}#app>main{margin-left:254px;max-width:1500px;padding:22px 32px 110px}.studio-side{display:flex;position:fixed;left:16px;top:88px;bottom:20px;width:220px;flex-direction:column;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px;z-index:9;overflow:auto}.studio-side strong{font-size:18px;margin:8px 0 18px}.studio-side button,.studio-bottom button{background:transparent;color:var(--ink);text-align:left;padding:12px;border-radius:12px}.studio-side button.active,.studio-bottom button.active{background:var(--blue);color:white}.studio-side button:hover{background:var(--line);color:var(--ink)}body.studio-collapsed .studio-side{width:68px;padding:8px}body.studio-collapsed .studio-side button span,body.studio-collapsed .studio-side strong{display:none}body.studio-collapsed #app>main{margin-left:96px}}
+@media(max-width:700px){.studio-bottom{display:flex;position:fixed;bottom:8px;left:8px;right:8px;z-index:12;background:var(--card);border:1px solid var(--line);border-radius:18px;justify-content:space-around;padding:5px;box-shadow:var(--shadow-2)}.studio-bottom button{text-align:center;font-size:11px;padding:8px}.studio-bottom button b{display:block;font-size:18px}.fab{bottom:85px!important}#app>main{padding-bottom:150px}}
+
+@media(max-width:700px){.bgload{bottom:90px;max-width:calc(100% - 24px)}}
+
+/* Mobile navigation: reset native iOS button appearance and theme button fills. */
+@media (max-width:700px){
+  #app .studio-bottom{gap:4px;align-items:stretch;bottom:calc(8px + env(safe-area-inset-bottom, 0px));}
+  #app .studio-bottom button[data-studio-tab]{-webkit-appearance:none;appearance:none;-webkit-tap-highlight-color:transparent;background:transparent!important;background-image:none!important;border:0!important;box-shadow:none!important;border-radius:13px;color:var(--ink);flex:1 1 0;min-width:0;min-height:48px;margin:0;padding:6px 2px;text-align:center;font-size:11px;line-height:1.35;}
+  #app .studio-bottom button[data-studio-tab] b,#app .studio-bottom button[data-studio-tab] span{background:transparent!important;box-shadow:none!important;border:0!important;color:inherit;}
+  #app .studio-bottom button[data-studio-tab].active{color:var(--blue);font-weight:700;}
+  #app .studio-bottom button[data-studio-tab].active b{color:var(--blue);}
+  #app .studio-bottom button[data-studio-tab]:focus-visible{outline:2px solid var(--blue);outline-offset:-2px;}
+  #app .studio-bottom button[data-studio-tab].hide{display:none!important;}
+  #app .studio-bottom button[data-studio-tab]:active{opacity:.7;}
+  .fab{bottom:calc(85px + env(safe-area-inset-bottom, 0px))!important;}
+  .bgload{bottom:calc(90px + env(safe-area-inset-bottom, 0px));}
+  #app>main{padding-bottom:calc(150px + env(safe-area-inset-bottom, 0px));}
+}
