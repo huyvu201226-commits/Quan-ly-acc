@@ -1,7 +1,0 @@
-const CACHE='jhush-public-shell-v4-layout';
-const ASSETS=['./manifest.webmanifest','./icon-192.png','./icon-512.png','./icon-maskable.png','./apple-touch-icon.png','./pwa.css?v=1','./pwa.js?v=1','./offline.html'];
-self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS))));
-self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('jhush-public-shell-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
-self.addEventListener('fetch',e=>{const r=e.request;if(r.method!=='GET'||new URL(r.url).origin!==self.location.origin)return;if(r.mode==='navigate'){e.respondWith(fetch(r).catch(()=>caches.match(new URL('./offline.html',self.registration.scope).href)));return}if(!ASSETS.some(a=>new URL(a,self.registration.scope).href===r.url))return;e.respondWith(fetch(r).catch(()=>caches.match(r)));});
-self.addEventListener('push',e=>{let p={};try{p=e.data.json()}catch{}e.waitUntil(self.registration.showNotification(p.title||'J-HUSH',{body:p.body||'Co thong bao moi',icon:'./icon-192.png',badge:'./icon-192.png',data:{tab:p.tab==='history'?'history':'remind'}}));});
-self.addEventListener('notificationclick',e=>{e.notification.close();const u=new URL('./',self.registration.scope);u.searchParams.set('pushTab',e.notification.data?.tab||'remind');e.waitUntil(self.clients.openWindow(u.href));});
