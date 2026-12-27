@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none';form-action 'none'">
+<title>J-HUSH · Thiết lập Firebase</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f0f5f9;color:#182e43;font:15px/1.6 Arial,"DejaVu Sans",sans-serif}main{max-width:820px;margin:auto;padding:30px 16px 50px}header{padding:26px;background:#102e45;color:white;border-radius:21px}
+header b{letter-spacing:.1em;color:#9aede7;font-size:13px}h1{line-height:1.22;font-size:clamp(24px,4vw,36px);letter-spacing:-.03em;margin:8px 0 12px}header p{margin:0;color:#d5e4ef}section{background:white;border-radius:20px;padding:22px;margin-top:14px;border:1px solid #d8e4ed}h2{font-size:18px;margin:0 0 8px}a{font-weight:650;color:#05648b}input:not([type=checkbox]),textarea{font:14px/1.5 Arial,"DejaVu Sans",sans-serif;width:100%;padding:12px;margin:6px 0;resize:vertical;border-radius:10px;background:#f4f8fb;color:#1d3446;border:1px solid #b7cddd}input[type=checkbox]{accent-color:#0d6691;width:18px;height:18px;vertical-align:middle;margin:0 6px 0 0}
+button{border:0;background:#0b6389;border-radius:11px;padding:12px 17px;color:white;cursor:pointer;font:650 15px/1.35 system-ui}button:disabled{opacity:.45;cursor:default}.acts{display:flex;gap:14px;align-items:center;flex-wrap:wrap}#state{color:#096552}p{margin:8px 0 12px}summary{cursor:pointer;color:#09658c;font-weight:650}details{margin:16px 0}small{color:#54697a}#warn{color:#89470e;background:#fff6e1;border-radius:9px;padding:10px 14px}#result{height:190px;font-size:13px}code{overflow-wrap:anywhere;font-size:14px}label{cursor:pointer}main>:last-child{padding-bottom:20px}b{overflow-wrap:anywhere}
+#tabs{display:flex;flex-wrap:wrap;gap:7px;margin-top:18px}#tabs a{padding:9px 13px;background:#29516c;color:white;border-radius:11px;text-decoration:none;font-size:14px}#tabs [aria-current=true]{background:#adf2e5;color:#11394a}#project{color:#086a81}#uid{font-size:13px}#project,#state{overflow-wrap:anywhere}#tabs a:hover{outline:2px solid #b1ede6}</style></head><body>
+<main>
+<header><b>J-HUSH / QUẢN LÝ ACC · 3.2.0</b><h1>Ghép quyền kho acc</h1>
+<p>Chỉ xử lý trên máy này. Công cụ giữ nguyên nội dung cũ và chèn quyền vào đúng vị trí trước khi bạn sao chép.</p>
+<div id="tabs"><a href="#reg">Acc REG · Firebase 1</a><a href="#ff">Free Fire · Firebase 2</a><a href="#legacy">Kho cũ · Firebase 1</a></div></header>
+<section><h2>1. Kiểm tra dự án <span id="project"></span></h2>
+<p id="desc"></p><p>Mở <a id="users" target="_blank" rel="noopener noreferrer">Xác thực → Người dùng ↗</a> để đối chiếu UID chủ kho.</p>
+<label for="uid"><b>UID chủ kho</b></label><input id="uid" readonly>
+<p id="warn"></p><label><input id="checked" type="checkbox">UID này khớp với tài khoản chủ kho trên <b id="confirmed"></b>.</label></section>
+<section><h2>2. Dán bản Rules đang dùng</h2>
+<p>Mở <a id="rules" target="_blank" rel="noopener noreferrer">Firestore → Rules ↗</a>. Chọn bản đang áp dụng có dấu sao. Sao lưu toàn bộ nội dung trước khi ghép.</p>
+<textarea id="old" rows="6" placeholder="Dán toàn bộ bản hiện tại, bắt đầu bằng rules_version" aria-label="Rules hiện tại" spellcheck="false"></textarea>
+<h2>3. Kiểm tra bản ghép</h2><small id="mode"></small>
+<textarea id="result" readonly spellcheck="false" aria-label="Bản Rules đầy đủ"></textarea>
+<div class="acts"><button id="copy" disabled>Chép bản đầy đủ</button><span role="status" id="state"></span></div>
+</section>
+<section><h2>4. Cập nhật đúng dự án</h2>
+<p>Kiểm tra UID và các quyền cũ. Nếu mọi thứ khớp, thay nội dung trong Rules bằng bản đầy đủ ở trên và bấm Publish. Quay về kho, bấm Kiểm tra lại.</p>
+<p id="how"></p><small>Không dán mật khẩu vào đây. Đóng trang hoặc chuyển thẻ để xóa nội dung vừa dán.</small>
+</section></main><script>
+// Public owner IDs are only hints. Firestore Rules authorize every write.
+window.JH_OWNER_HINTS=Object.freeze({"reg": "CKyKMaTaiPcU8YsdyjXoJihBDUI3", "ff": "TfsILEXzejguaVpcCp6CazJsIwG2", "legacy": "CKyKMaTaiPcU8YsdyjXoJihBDUI3"});
+window.jhStockRules=(kind,uid)=>{
+  const snippets={"reg": "    // J-HUSH REG 3.2.0 BEGIN\n    function jhRegOwner() {\n      return request.auth != null && request.auth.uid == 'OWNER_UID';\n    }\n    function jhRegCode(code) {\n      return code.matches('^RG[A-Z0-9]{8}$');\n    }\n    function jhRegLive(data) {\n      return data.sold == false && data.deletedAt == null;\n    }\n    match /jh_reg_rights/owner {\n      allow get: if jhRegOwner();\n    }\n    match /jh_reg/{code} {\n      allow read: if jhRegOwner() || jhRegLive(resource.data);\n      allow create, update: if jhRegOwner() && jhRegCode(code)\n        && request.resource.data.keys().hasOnly([\n          'type','code','amount','price','priceRev','addedAt','updatedAt','sold',\n          'deletedAt','remindDone','rev','hero','skin','desc','imageUrl','hasLogin',\n          'photos','storageBytes','soldAt','dueAt','paid','total','buyer','source','emailedAt'\n        ])\n        && request.resource.data.type == 'reg' && request.resource.data.code == code\n        && request.resource.data.hero is string && request.resource.data.hero.size() > 0 && request.resource.data.hero.size() <= 80\n        && request.resource.data.skin is string && request.resource.data.skin.size() > 0\n        && request.resource.data.skin.size() <= 140 && request.resource.data.sold is bool\n        && request.resource.data.amount is int && request.resource.data.amount > 0\n        && (request.resource.data.sold ||\n           (request.resource.data.get('buyer', null) == null &&\n            request.resource.data.get('source', null) == null));\n      match /photos/{key} {\n        allow get: if jhRegOwner() || jhRegLive(get(/databases/$(database)/documents/jh_reg/$(code)).data);\n        allow create, update: if jhRegOwner() && jhRegCode(code)\n          && request.resource.data.keys().hasOnly(['jpeg'])\n          && request.resource.data.jpeg is string && request.resource.data.jpeg.size() < 800000;\n        allow delete: if jhRegOwner();\n      }\n    }\n    match /jh_reg_private/{code} {\n      allow get, delete: if jhRegOwner();\n      allow create, update: if jhRegOwner() && jhRegCode(code)\n        && request.resource.data.keys().hasOnly(['user','pass'])\n        && request.resource.data.user is string && request.resource.data.pass is string\n        && request.resource.data.user.size() > 0 && request.resource.data.pass.size() > 0;\n    }\n    match /jh_reg_prices/{code} {\n      allow read: if jhRegOwner();\n      allow create, update: if jhRegOwner() && jhRegCode(code)\n        && request.resource.data.keys().hasOnly(['base','markup','status','priceRev','supplier','sourcePrice','note'])\n        && request.resource.data.get('supplier','') is string\n        && request.resource.data.get('supplier','').size() <= 200\n        && request.resource.data.get('sourcePrice',0) is int\n        && request.resource.data.get('sourcePrice',0) >= 0\n        && request.resource.data.get('note','') is string\n        && request.resource.data.get('note','').size() <= 1200\n        && request.resource.data.base is int && request.resource.data.base > 0\n        && request.resource.data.markup is int && request.resource.data.markup >= 0\n        && request.resource.data.status in [null,'pending','approved'];\n    }\n    // J-HUSH REG 3.2.0 END\n", "ff": "    // J-HUSH FF 3.1.5 BEGIN\n    function jhFfOwner() {\n      return request.auth != null && request.auth.uid == 'OWNER_UID';\n    }\n    function jhFfCode(code) {\n      return code.matches('^JH[A-Z0-9]{8}$');\n    }\n    function jhFfLive(data) {\n      return data.sold == false && data.deletedAt == null;\n    }\n    match /jh_ff_rights/owner {\n      allow get: if jhFfOwner();\n    }\n    match /jh_ff/{code} {\n      allow read: if jhFfOwner() || jhFfLive(resource.data);\n      allow create, update: if jhFfOwner() && jhFfCode(code)\n        && request.resource.data.keys().hasOnly([\n          'type','code','amount','price','priceRev','addedAt','updatedAt','sold',\n          'deletedAt','remindDone','rev','desc','imageUrl',\n          'photos','storageBytes','soldAt','dueAt','paid','total','buyer','source','emailedAt'\n        ])\n        && request.resource.data.type == 'ff' && request.resource.data.code == code\n        && request.resource.data.photos is list && request.resource.data.photos.size() > 0\n        && request.resource.data.photos.size() <= 60 && request.resource.data.sold is bool\n        && request.resource.data.imageUrl is string && request.resource.data.imageUrl.size() < 800000\n        && request.resource.data.storageBytes is int && request.resource.data.storageBytes > 0\n        && request.resource.data.amount is int && request.resource.data.amount > 0\n        && (request.resource.data.sold ||\n           (request.resource.data.get('buyer', null) == null &&\n            request.resource.data.get('source', null) == null));\n      match /photos/{key} {\n        allow get: if jhFfOwner() || jhFfLive(get(/databases/$(database)/documents/jh_ff/$(code)).data);\n        allow create, update: if jhFfOwner() && jhFfCode(code)\n          && request.resource.data.keys().hasOnly(['jpeg'])\n          && request.resource.data.jpeg is string && request.resource.data.jpeg.size() < 800000;\n        allow delete: if jhFfOwner();\n      }\n    }\n    match /jh_ff_prices/{code} {\n      allow read: if jhFfOwner();\n      allow create, update: if jhFfOwner() && jhFfCode(code)\n        && request.resource.data.keys().hasOnly(['base','markup','status','priceRev','supplier'])\n        && request.resource.data.base is int && request.resource.data.base > 0\n        && request.resource.data.markup is int && request.resource.data.markup >= 0\n        && request.resource.data.status in [null,'pending','approved'];\n    }\n    // J-HUSH FF 3.1.5 END\n", "legacy": "    // J-HUSH LEGACY 3.1.5 BEGIN\n    function jhStockManager() {\n      return request.auth != null && request.auth.uid in ['OWNER_UID'];\n    }\n    function jhStockOwner() {\n      return request.auth != null && request.auth.uid == 'OWNER_UID';\n    }\n    match /jh_stock_rights/owner {\n      allow get: if jhStockOwner();\n    }\n    match /jh_stock_prices/{code} {\n      allow read: if jhStockManager();\n      allow create, update: if jhStockManager()\n        && request.resource.data.keys().hasOnly(['base','markup','status','priceRev','supplier','sourcePrice','note'])\n        && request.resource.data.get('supplier','') is string\n        && request.resource.data.get('supplier','').size() <= 200\n        && request.resource.data.get('sourcePrice',0) is int\n        && request.resource.data.get('sourcePrice',0) >= 0\n        && request.resource.data.get('note','') is string\n        && request.resource.data.get('note','').size() <= 1200\n        && request.resource.data.base is int && request.resource.data.base > 0\n        && request.resource.data.markup is int && request.resource.data.markup >= 0\n        && (request.resource.data.status == null || request.resource.data.status == 'pending' ||\n           (request.resource.data.status == 'approved' && (jhStockOwner() ||\n             (resource != null && resource.data.status == 'approved' &&\n             request.resource.data.markup == resource.data.markup))));\n    }\n    match /jh_stock/{code} {\n      allow read: if jhStockManager() ||\n        (resource.data.sold == false && resource.data.deletedAt == null);\n      allow create, update: if jhStockManager()\n        && request.resource.data.keys().hasOnly([\n          'type','code','amount','price','priceRev','addedAt','updatedAt','sold','deletedAt','remindDone','rev',\n          'hero','skin','desc','imageUrl','hasLogin','photos','storageBytes',\n          'soldAt','dueAt','paid','total','buyer','source','emailedAt'\n        ])\n        && request.resource.data.code == code\n        && request.resource.data.amount is int && request.resource.data.amount > 0\n        && (request.resource.data.sold == true ||\n          (request.resource.data.get('buyer', null) == null &&\n           request.resource.data.get('source', null) == null));\n      match /photos/{key} {\n        allow get: if jhStockManager() ||\n          (get(/databases/$(database)/documents/jh_stock/$(code)).data.sold == false &&\n           get(/databases/$(database)/documents/jh_stock/$(code)).data.deletedAt == null);\n        allow create, update: if jhStockManager()\n          && request.resource.data.keys().hasOnly(['jpeg'])\n          && request.resource.data.jpeg is string && request.resource.data.jpeg.size() < 800000;\n        allow delete: if jhStockManager();\n      }\n    }\n    match /jh_stock_private/{code} {\n      allow get, delete: if jhStockManager();\n      allow create, update: if jhStockManager() &&\n        request.resource.data.keys().hasOnly(['user','pass']) &&\n        request.resource.data.user is string && request.resource.data.pass is string &&\n        request.resource.data.user.size() > 0 && request.resource.data.pass.size() > 0;\n    }\n    // J-HUSH LEGACY 3.1.5 END\n"};
+  if(!Object.hasOwn(snippets,kind)||uid!==window.JH_OWNER_HINTS[kind])throw Error('UID không khớp với chủ kho đã cấu hình.');
+  return snippets[kind].replaceAll('OWNER_UID',uid);
+};
+const get=id=>document.getElementById(id),u=get('uid'),c=get('checked'),t=get('result'),b=get('copy'),msg=get('state'),old=get('old');
+const projects={
+ reg:['trang-bio-cua-toi','Liên Quân và Acc REG dùng chung Firebase 1. Danh mục tướng và trang phục nằm trong trang Quản lý ACC.','Ghi chú, giá nguồn và người cung cấp lưu trong jh_reg_prices. TK/MK lưu riêng trong jh_reg_private. Không đưa TK/MK vào tên, ghi chú hay ảnh.','Vào Kho acc → Acc REG → Mở quản lý bằng tài khoản Firebase 1. Gõ chu linh bang, chọn Zephys rồi bấm + Nhập.'],
+ ff:['he-thong-quan-li-tk','Free Fire mới lưu giá, mã JH, ảnh bìa và album trong Firebase 2.','Đã điền UID từ tài khoản bạn tạo tại Firebase 2. Đối chiếu lại trước khi Publish.','Vào Kho acc → Free Fire → Mở quản lý. Đăng nhập tài khoản đã tạo trên Firebase 2 rồi nhập giá và chọn ảnh.'],
+ legacy:['trang-bio-cua-toi','Liên Quân giữ nguyên cấu hình. Bước này chỉ bổ sung quyền cho REG và FF cũ trong jh_stock.','Đã điền UID Firebase 1. Nếu dùng mã REG cũ, kiểm tra jh_stock_prices để bổ sung giá nguồn.','Vào Acc REG hoặc Free Fire và chọn Mở kho cũ. Tài khoản cũ tiếp tục được sửa, bán và khôi phục tại Firebase 1.']
+};
+let kind='reg';
+function selectProject(){
+  const k=location.hash.slice(1);kind=Object.hasOwn(projects,k)?k:'reg';
+  const [project,desc,warn,how]=projects[kind];
+  for(const link of document.querySelectorAll('#tabs a'))link.setAttribute('aria-current',String(link.hash==='#'+kind));
+  for(const [el,text] of Object.entries({project,desc,warn,how,confirmed:project}))get(el).textContent=text;
+  const url='https://console.firebase.google.com/project/'+project;
+  get('users').href=url+'/authentication/users';get('rules').href=url+'/firestore/databases/-default-/security/rules';
+  u.value=window.JH_OWNER_HINTS[kind]||'';old.value='';c.checked=false;build();
+}
+function build(){
+  b.disabled=true;t.value='';msg.textContent='';
+  const id={reg:'jh_reg',ff:'jh_ff',legacy:'jh_stock'}[kind];
+  get('mode').textContent='Chỉ thêm quyền cho '+id+' trên '+projects[kind][0]+'.';
+  try{
+    if(!old.value.trim())throw Error('Dán bản đang dùng để bắt đầu.');
+    const text=old.value.replace(/\r\n?/g,'\n');
+    const raw=text.replace(/\/\/[^\n]*/g,'');
+    const start=/^[ \t]*match\s+\/databases\/\{database\}\/documents\s*\{/gm;
+    if(!/^\s*rules_version\s*=\s*['"]2['"]\s*;\s*service\s+cloud\.firestore\s*\{/.test(raw)||raw.match(start)?.length!==1||
+      text.match(start)?.length!==1||!raw.trim().endsWith('}')||raw.split('{').length!==raw.split('}').length)
+      throw Error('Cần bản đầy đủ từ rules_version đến dấu } cuối cùng.');
+    if(!/match\s+\/accmgr_accounts\//.test(raw) || (kind==='ff'?/match\s+\/(site|jh_stock|jh_reg)[/_]/.test(raw):/match\s+\/jh_ff[/_]/.test(raw)||!/match\s+\/site\//.test(raw)))
+      throw Error('Các đường dẫn chưa khớp với '+projects[kind][0]+'. Kiểm tra lại dự án và bản đang áp dụng.');
+    if(/match\s+\/\{/.test(raw))throw Error('Có quyền chung trên nhiều đường dẫn. Hãy kiểm tra phạm vi trước khi ghép.');
+    const block=window.jhStockRules(kind,u.value.trim()).trimEnd();
+    if((kind==='reg'||kind==='legacy') && raw.includes('/'+id+'_prices/')){
+      // Replace only the known price validation list, retaining project-specific permissions.
+      const bad=()=>{throw Error('Rules đã tùy chỉnh hoặc UID khác. Kiểm tra chủ kho và quyền của '+id+'_prices. Chưa ghép để giữ quyền cũ.');};
+      const owner=/function\s+(?:jhRegOwner|jhStockOwner)\s*\(\s*\)\s*\{\s*return\s+request\.auth\s*!=\s*null\s*&&\s*request\.auth\.uid\s*==\s*['"]([^'"]+)['"]\s*;\s*\}/;
+      const ownerName=kind==='reg'?'jhRegOwner':'jhStockOwner';
+      const ownerCheck=new RegExp(owner.source.replace('(?:jhRegOwner|jhStockOwner)',ownerName));
+      if(raw.match(ownerCheck)?.[1]!==u.value||!raw.includes('/'+id+'_private/')||!raw.includes('/'+id+'/'))bad();
+      const find=kind==='reg'?/match\s+\/jh_reg_prices\/\{code\}\s*\{[^{}]*\}/g:/match\s+\/jh_stock_prices\/\{code\}\s*\{[^{}]*\}/g;
+      const hits=[...text.matchAll(find)];
+      if(hits.length!==1||raw.match(find)?.length!==1)bad();
+      const before=hits[0][0], desired=block.match(find)[0];
+      const compact=v=>v.replace(/\s/g,'').replaceAll('"',"'");
+      const fields=/request\.resource\.data\.keys\(\)\.hasOnly\(\s*\[[^\]]*\]\s*\)/;
+      const upgrade=desired.slice(desired.indexOf('request.resource.data.keys'),desired.indexOf('&& request.resource.data.base')).trim();
+      const baseline=desired.replace(upgrade,desired.match(fields)[0]);
+      const previous=desired.replace(",'note']",
+        "]").replace(/&& request\.resource\.data\.get\('note',''\) is string\s*&& request\.resource\.data\.get\('note',''\)\.size\(\) <= 1200/,'');
+      if(compact(before)===compact(desired)){
+        t.value=text;get('mode').textContent='Quyền giá của '+id+' đã đủ. Không cần Publish lại.';
+      }else{
+        const v319=compact(before)===compact(previous);
+        if(!v319&&!['',",'supplier'",",'supplier','sourcePrice'"].some(tail=>compact(before)===compact(baseline).replace(",'supplier','sourcePrice','note'",tail)))bad();
+        const i=hits[0].index;
+        t.value=text.slice(0,i)+(v319?desired:before.replace(fields,()=>upgrade))+text.slice(i+before.length);
+        get('mode').textContent='Đã cập nhật riêng phần kiểm tra giá, nguồn và ghi chú trong '+id+'_prices. Giữ nguyên các quyền khác.';
+      }
+    }else{
+      if(raw.includes('/'+id)||raw.includes('function '+({reg:'jhReg',ff:'jhFf',legacy:'jhStock'}[kind])))
+        throw Error('Đã có quyền '+id+'. Hãy kiểm tra lại UID và bấm Kiểm tra lại trong kho. Không dán trùng.');
+      t.value=text.replace(start,m=>m+'\n'+block+'\n');
+    }
+    b.disabled=!c.checked;
+    if(!c.checked)msg.textContent='Hãy kiểm tra UID ở bước 1.';
+    if(/allow\s+read\s*,\s*write\s*:\s*if\s+true\s*;/.test(raw))
+      get('mode').textContent+=' Cảnh báo, một số quyền cũ vẫn cho phép đọc, sửa và xóa công khai.';
+  }catch(e){msg.textContent=e.message;}
+}
+// Keep pasted rules intact even when the editor receives one input event per line.
+function insertText(e,value){
+  if(!value||!e.cancelable)return;
+  e.preventDefault();
+  old.setRangeText(value.replace(/\r\n?/g,'\n'),old.selectionStart,old.selectionEnd,'end');
+  build();
+}
+old.addEventListener('paste',e=>insertText(e,e.clipboardData?.getData('text/plain')));
+old.addEventListener('beforeinput',e=>{if(e.data?.includes('\n'))insertText(e,e.data);});
+c.onchange=old.oninput=build;
+b.onclick=async()=>{build();if(b.disabled)return;try{await navigator.clipboard.writeText(t.value);msg.textContent='Đã chép. Kiểm tra lại trong Firebase trước khi Publish.';}catch{t.focus();t.select();msg.textContent='Nhấn Ctrl + C để chép phần đã chọn.';}};
+window.onhashchange=selectProject;selectProject();
+</script></body></html>

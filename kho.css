@@ -1,0 +1,166 @@
+/* Three account stores, inside the original Kho acc page. */
+#tab-all{--kh-accent:#12658b;--kh-soft:color-mix(in srgb,var(--blue) 8%,var(--card));--kh-stroke:color-mix(in srgb,var(--blue) 18%,var(--card));--kh-font:var(--ff-body,Arial),'DejaVu Sans',sans-serif;min-width:0}
+#tab-all [hidden]{display:none!important}
+#khHeader{color:var(--ink);min-width:0}
+.kh-main,.kh-actions,.kh-meta,.kh-tools,.kh-find{display:flex;align-items:center;gap:9px}
+.kh-main,.kh-meta{justify-content:space-between}
+.kh-main{padding:1px 0 16px;flex-wrap:wrap}
+.kh-main h1{font-size:clamp(23px,2.1vw,32px);font-weight:780;line-height:1.2;margin:0;letter-spacing:-.04em;color:var(--ink)}
+#khHeader button,.kh-meta button,.kh-blank button{appearance:none;cursor:pointer;font:650 13px/1.35 var(--kh-font);border-radius:12px;padding:10px 15px;min-height:41px;color:var(--ink);border:1px solid var(--line);background:var(--card);box-shadow:none;transition:border-color .16s,background-color .16s}
+#khHeader button:hover,.kh-meta button:hover,.kh-blank button:hover{border-color:var(--blue)}
+#khHeader button:focus-visible,.kh-meta button:focus-visible,.kh-blank button:focus-visible{outline:3px solid #2ca6e4;outline-offset:2px}
+#khHeader #khNew,#khHeader #khSold[aria-pressed=true],.kh-blank button{border-color:transparent;background:var(--kh-accent);color:white}
+#khHeader #khNew:hover,.kh-blank button:hover{background:#0b5178}
+.kh-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+#khHeader .kh-tabs button{position:relative;display:grid;grid-template-columns:auto 1fr auto;align-items:center;text-align:left;gap:12px;min-width:0;padding:19px 17px;border-radius:18px;font-size:16px;letter-spacing:-.02em;font-weight:750;box-shadow:0 3px 12px #04182c06}
+#khHeader .kh-tabs [aria-selected=true]{color:#fff;border-color:transparent;background:linear-gradient(112deg,#143a58,#116e92);box-shadow:0 4px 13px #12344b1c}
+#khHeader svg{display:block;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+.kh-tabs svg{width:40px;height:40px;padding:9px;border-radius:13px;background:#dceefd;color:#115984}
+#kh-reg svg{background:#ddf6ef;color:#087768}
+#kh-ff svg{background:#ffebd8;color:#b25311}
+#khHeader .kh-tabs [aria-selected=true] svg{color:white;background:#ffffff21}
+.kh-tabs b{border-radius:8px;background:var(--kh-soft);font-size:13px;line-height:1.4;font-variant-numeric:tabular-nums;padding:4px 9px;min-width:28px;text-align:center}
+.kh-tabs [aria-selected=true] b{background:#ffffff24}
+.kh-tools{margin-top:14px}
+.kh-find{flex:1;min-width:0;border:1px solid var(--line);background:var(--card);border-radius:13px;padding:0 13px;margin:0;box-shadow:none;color:var(--sub);cursor:text}
+.kh-find svg{width:19px;height:19px}
+#khHeader .kh-find input{flex:1;width:0;min-width:0;height:44px;border:0;outline:0;color:var(--ink);padding:0;margin:0;background:transparent;box-shadow:none;font-size:14px}
+.kh-find input::placeholder{color:var(--sub);opacity:1}
+.kh-find:focus-within{border-color:#168ebc;box-shadow:0 0 0 3px #0e87b81a}
+.kh-meta{min-height:46px;margin:4px 0;color:var(--sub);font-size:13px}
+.kh-meta button{min-height:32px;font-size:12px;padding:6px 10px}
+#khPrice{margin-top:10px;border-radius:15px;border:1px solid var(--line);background:var(--card);padding:10px 16px 0}
+#khPrice .wh-line{gap:14px}
+#khPrice label{flex:1}
+#khPrice input:not([type=range]){font:650 14px/1.3 Consolas,'DejaVu Sans Mono',monospace;padding:8px 12px;min-width:0;width:100%;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px}
+#khPrice .wh-sliders{margin-top:0}
+#khError{margin-top:13px;font-size:13px;color:var(--danger)}
+.kh-blank{display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center;color:var(--sub);padding:40px 20px;border:1px dashed var(--kh-stroke);border-radius:18px;background:var(--card)}
+.kh-blank strong{font-size:17px;color:var(--ink)}
+.kh-blank p{max-width:480px;line-height:1.55;margin:0;font-size:14px}
+#khList .month-h{margin-top:0}
+#khList .grid+.month-h{margin-top:22px}
+#khList #allMoreBtn{display:block;margin:18px auto}
+@media(max-width:1050px){
+ #khHeader .kh-tabs button{gap:8px;padding:14px 12px;font-size:14px}
+ .kh-tabs svg{width:33px;height:33px;padding:7px;border-radius:10px}
+}
+@media(max-width:700px){
+ .kh-tabs{gap:7px}
+ #khHeader .kh-tabs button{grid-template-columns:1fr auto;gap:7px 2px;padding:11px 9px;border-radius:14px;font-size:13px}
+ .kh-tabs span{grid-area:2/1/3/3;white-space:nowrap}
+ .kh-tabs b{font-size:12px;padding:2px 6px;min-width:21px}
+ .kh-tabs svg{width:29px;height:29px;padding:6px}
+ #khHeader button{font-size:12px;padding:8px 10px;min-height:38px}
+ .kh-main{padding-bottom:12px;gap:7px}.kh-main h1{font-size:22px}
+ .kh-actions,.kh-tools{gap:6px}
+ .kh-tools{margin-top:10px;flex-wrap:wrap}
+ .kh-find{padding:0 9px;gap:7px}
+ #khHeader .kh-find input{font-size:13px;height:40px}
+ .kh-tools:has(#khBulk:not([hidden])) .kh-find{flex-basis:100%}
+ .kh-tools #khWord,.kh-tools #khBulk{flex:1}
+ .kh-tools #khSold{white-space:nowrap}
+ #khPrice{padding:10px 10px 0}#khPrice .wh-line{gap:8px}
+ #khPrice label{display:grid;gap:4px;min-width:0}
+ #khPrice input:not([type=range]){font-size:12px;padding:8px 5px}
+ .kh-meta{font-size:12px;min-height:37px}
+ .kh-blank{padding:25px 12px}
+}
+@media(max-width:380px){.kh-main{flex-wrap:wrap}.kh-main h1{font-size:19px}#khHeader .kh-tabs button{font-size:12px;padding:9px 6px}.kh-tabs svg{width:24px;height:24px;padding:4px}#khHeader .kh-actions button{padding:8px 6px;font-size:11px}}
+#khList,#homeResults{--ff-mono:'IBM Plex Mono','SFMono-Regular',Consolas,'DejaVu Sans Mono',monospace}
+/* Keep the floating action clear of the bottom-right account's edit and sale controls. */
+@media(max-width:700px){
+ #app:has(#tab-all:not(.hide)):has(#addFab:not(.hide)) .studio-bottom{padding-right:57px;padding-bottom:5px}
+ #app:has(#tab-all:not(.hide)) #addFab:not(.hide){position:fixed;z-index:13;width:42px;height:42px;min-height:0;padding:0;right:18px;bottom:calc(18px + env(safe-area-inset-bottom, 0px))!important;border-radius:15px;box-shadow:none}
+ #app:has(#tab-all:not(.hide)) .studio-bottom button[data-studio-tab]{font-size:clamp(9px,2.8vw,11px);white-space:nowrap;letter-spacing:-.02em}
+}
+
+/* The REG picker stays inside the Kho acc header, including at phone widths. */
+#khSkins{margin:10px 0 0;border:1px solid var(--line);border-radius:16px;background:var(--card);padding:12px;text-align:left}
+.kh-skin-head{display:flex;align-items:center;gap:4px 12px;justify-content:space-between;flex-wrap:wrap;margin:0 2px 9px;font:500 12px/1.4 var(--kh-font);color:var(--sub)}
+.kh-skin-head strong{color:var(--ink);font-size:13px}
+.kh-skin-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:7px;max-height:min(36vh,300px);overflow:auto;padding:3px;scroll-padding:4px}
+.kh-skin{display:flex;align-items:center;gap:5px;border:1px solid var(--kh-stroke);border-radius:13px;background:var(--kh-soft);padding:3px 7px 3px 3px;min-width:0}
+#khSkins .kh-pick{flex:1;display:flex;align-items:center;min-width:0;gap:10px;text-align:left;padding:4px 5px;background:transparent;border:1px solid transparent;border-radius:10px}
+#khSkins .kh-pick:hover,#khSkins .kh-pick[aria-pressed=true]{border-color:var(--blue);background:var(--card)}
+#khSkins img{width:48px;height:51px;flex:none;border-radius:8px;object-fit:cover;object-position:50% 24%;background:var(--kh-stroke)}
+#khSkins .kh-pick span{display:grid;min-width:0;gap:2px;flex:1;line-height:1.25;overflow-wrap:anywhere}
+#khSkins small,#khSkins em{font:600 11.5px/1.25 var(--kh-font);color:var(--sub)}
+#khSkins em{max-width:65px;flex:none}
+#khSkins .available{color:#106749;background:#d7f6e7;padding:4px 6px;border-radius:8px;text-align:center}
+#khSkins .kh-import{background:var(--kh-accent);color:white;min-height:36px;border:0;border-radius:9px;font-size:12px;padding:7px 10px}
+#khSkins .kh-import:hover{background:#0b5178}
+#khSkins .kh-next{width:100%;font-size:12px;margin-top:6px;padding:6px;min-height:34px}
+#regAccess a{display:inline-block;padding:10px 0}
+#regAccess [hidden],#regAccess[hidden]{display:none!important}
+@media(max-width:540px){
+  #khSkins{padding:7px}
+  #khSkins img{width:35px;height:44px}
+  #khSkins .kh-pick{gap:6px;font-size:12px;padding:3px}
+  #khSkins .kh-import{padding:7px;font-size:11px}
+  #khSkins em{max-width:49px;font-size:10px}
+  .kh-skin-head span{display:none}
+  .kh-skin{gap:2px;padding-right:4px}
+}
+
+#regAccess #regUIDState{font-weight:700;color:var(--ink)}
+
+#khPlace{margin-top:8px;display:flex;align-items:center;gap:6px 12px;justify-content:space-between;flex-wrap:wrap;font:550 12px/1.4 var(--kh-font);color:var(--sub);background:var(--card);border:1px solid var(--line);border-radius:12px;padding:4px 6px 4px 12px}
+#khHeader #khOld{min-height:28px;padding:5px 9px;font-size:11.5px;border-radius:8px;background:var(--kh-soft)}
+#khSkins em.available{max-width:78px}
+@media(max-width:560px){.kh-skin-list{max-height:192px}#khPlace{font-size:10.5px;gap:4px}#khSkins em.available{max-width:50px}#khHeader #khOld{font-size:10.5px;padding:5px}}
+
+#khAccess{background:var(--card);border:1px solid var(--line);border-left:4px solid #d79138;border-radius:15px;margin:10px 0 14px;padding:15px 17px;color:var(--ink);font:500 13px/1.5 var(--kh-font);overflow-wrap:anywhere}
+#khAccess strong{font-size:15px}
+#khAccess p{margin:6px 0}
+#khAccess p:empty{display:none}
+#khRulesButtons{display:flex;align-items:center;flex-wrap:wrap;gap:7px;margin:11px 0}
+#khAccess button,#khAccess a{display:inline-flex;align-items:center;justify-content:center;color:var(--ink);font:650 12px/1.4 var(--kh-font);padding:9px 12px;border:1px solid var(--kh-stroke);border-radius:10px;min-height:37px;background:var(--kh-soft);text-decoration:none}
+#khAccess button:hover,#khAccess a:hover{border-color:var(--blue)}
+#khAccess #khRulesGet{color:white;background:#10668c}
+#khAccessStatus{display:block;font-weight:650}
+#khAccessStep{color:var(--sub)}
+@media(max-width:540px){#khAccess{padding:12px;font-size:12px}#khRulesButtons>*{flex:auto}#khAccess button,#khAccess a{padding:8px 9px;font-size:11px}}
+
+#khTarget{min-width:0;overflow-wrap:anywhere}
+#khHeader #khOld[hidden]{display:none}
+#khAccess #khRulesGet{border-color:transparent}
+
+/* REG categories and selected inventory share the existing Kho tab. */
+#khList .rg-head{display:flex;align-items:center;flex-wrap:wrap;gap:10px 14px;padding:12px 14px;margin-bottom:14px;border:1px solid var(--line);border-radius:16px;background:var(--card);color:var(--ink);font:600 13px/1.4 var(--kh-font)}
+.rg-head>div{display:grid;min-width:0;overflow-wrap:anywhere;margin-right:auto}
+.rg-head strong{font-size:16px;font-weight:750}
+.rg-head small,.rg-head span,.rg-name small{color:var(--sub)}
+#khList .rg-head :is(button,select){width:auto;max-width:100%;border-radius:10px;padding:8px 11px;color:var(--ink);background:var(--kh-soft);border:1px solid var(--line);cursor:pointer;font:inherit;min-height:38px;margin:0}
+#khList #rgMore{color:#fff;background:var(--kh-accent);border-color:transparent}
+#khList .rg-tiles,#khList .rg-accounts{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(235px,100%),1fr));gap:14px;align-items:stretch}
+#khList .rg-tile{display:flex;flex-direction:column;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:17px;overflow:hidden;text-align:left;cursor:pointer;padding:0;min-width:0;font:600 14px/1.35 var(--kh-font);transition:border-color .16s}
+#khList :is(.rg-tile,.rg-head button):hover{border-color:var(--blue)}
+#khList :is(.rg-tile,.rg-head button,.rg-head select):focus-visible{outline:3px solid #25a6d1;outline-offset:2px}
+.rg-art{display:block;position:relative;width:100%;aspect-ratio:2.18;overflow:hidden;background:linear-gradient(140deg,#0b2036,#165d7d)}
+#khList .rg-art img{width:100%;height:100%;object-fit:cover;object-position:center 27%;display:block;border:0;border-radius:0}
+.rg-head em,.rg-art em{display:inline-block;padding:5px 9px;border-radius:8px;color:#09664e;background:#d8f7ee;font:750 12px/1.35 var(--kh-font)}
+.rg-art em{position:absolute;left:10px;bottom:9px;color:#adf9e6;background:#052836f2}
+.rg-name{display:flex;flex-direction:column;gap:3px;padding:12px 14px;overflow-wrap:anywhere;flex:1}
+.rg-name strong{font-size:16px}
+.rg-name>span{margin-top:auto;padding-top:5px;color:var(--ok);font-variant-numeric:tabular-nums}
+@media(max-width:580px){
+ #khList .rg-tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ #khList .rg-accounts{grid-template-columns:repeat(auto-fill,minmax(min(245px,100%),1fr));gap:12px}
+ .rg-name{padding:9px 10px}.rg-name>span{font-size:12px}.rg-name strong{font-size:14px}
+ .rg-art{aspect-ratio:1.52}.rg-art em{left:6px;bottom:5px;padding:4px 7px;font-size:11px}
+ #khList .rg-head{gap:8px;font-size:12px;padding:10px}
+ .rg-head>div{order:-1;flex-basis:100%}
+ #khList .rg-head select{flex:1;min-width:114px}
+}
+
+.rg-initials{position:absolute;inset:0;display:grid;place-items:center;color:#98e4fb;font-size:32px;font-weight:800;letter-spacing:-.035em}
+#khList .rg-art img{position:relative}
+@media(min-width:360px) and (max-width:580px){
+ #khList .rg-accounts{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ #khList .rg-accounts .rg-prices,#khList .rg-accounts .rg-prices>span>strong{font-size:11px}
+ #khList .rg-accounts .rg-prices>.rg-sale>strong{font-size:13px}
+ #khList .rg-accounts .wh-noart{font-size:10px;aspect-ratio:1.86}
+ #khList .rg-head>div{flex-basis:60%}
+ #khList #rgMore{order:-1}
+}

@@ -1,0 +1,31 @@
+{
+  "id": "./",
+  "name": "J-HUSH | Quản lý ACC",
+  "short_name": "J-HUSH",
+  "lang": "vi",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#14263b",
+  "theme_color": "#14263b",
+  "icons": [
+    {
+      "src": "https://j-hush-push.huyvu201226.workers.dev/app-icon/192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "https://j-hush-push.huyvu201226.workers.dev/app-icon/512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "https://j-hush-push.huyvu201226.workers.dev/app-icon/maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

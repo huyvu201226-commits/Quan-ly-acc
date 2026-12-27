@@ -1,0 +1,84 @@
+/* Kho 3.2 — account intake */
+.wh-modal:has(.ep-fields,.ep-toolbar,#ffDrop){overflow:auto;overscroll-behavior:contain;scrollbar-gutter:stable;max-width:calc(100vw - 20px)}
+.wh-modal :is(.ep-fields,.ep-form,.ep-toolbar,.ep-bulk) input:not([type=checkbox]),.wh-modal :is(.ep-note textarea,#whMarkup){padding:10px 11px;margin:4px 0 0;border:1px solid var(--line);width:100%;min-width:0;border-radius:10px;min-height:39px;font:500 14px/1.3 var(--ff-body,system-ui);color:var(--ink);background:var(--card)}
+.wh-modal .ep-note textarea{resize:vertical;max-height:130px;min-height:38px}
+.ep-fields,.ep-form{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px 11px}
+.wh-modal :is(.ep-fields,.ep-form,.ep-toolbar) label{font-size:12px;color:var(--sub);font-weight:650;margin:0;min-width:0;display:block}
+.ep-note,.ep-match{grid-column:1/-1}
+.ep-quick{margin:3px 0 14px}
+.ep-dropzone{display:flex;gap:8px 10px;align-items:center;flex-wrap:wrap;padding:14px;background:var(--wh-soft);border:1px dashed var(--edit);border-radius:15px}
+.ep-dropzone>div{display:grid;gap:4px;flex:1 1 160px}
+.ep-dropzone b{font-size:14px}.ep-dropzone small{font-size:12px;color:var(--sub)}
+.ep-dropzone img{width:144px;max-height:108px;object-fit:contain;display:block;background:#091b28;border-radius:11px}
+.ep-dropzone button{flex:0 0 auto}
+.wh-modal .ep-total,.wh-modal .ep-private{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;background:var(--wh-soft);border-radius:11px;padding:10px 13px;margin:12px 0}
+.wh-modal .ep-private{display:block;white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px}
+.ep-total output,.ep-result strong{font-weight:750;color:var(--ok);font-size:14px}
+.wh-modal .ep-total label,.wh-modal .ep-confirm{display:flex;align-items:center;margin:0;font-size:12px;gap:6px;color:var(--sub)}
+.wh-modal :is(.ep-total,.ep-confirm) input[type=checkbox]{margin:0;display:block;flex:none;padding:0;width:17px;height:17px;min-height:0;accent-color:#107e9c}
+.wh-modal .ep-actions{justify-content:flex-start;margin:13px 0}
+.ep-actions #rgReview{margin-left:auto}.wh-modal #docPick,.wh-modal #ffWord,.wh-modal #epFile,.wh-modal #rgReview:enabled{background:var(--wh-soft);color:var(--wh-tint)}
+.ep-bulk{margin:10px 0;border:1px solid var(--line);border-radius:12px;padding:10px;font-size:13px}
+.ep-bulk summary{cursor:pointer;color:var(--ink);font-weight:650}
+.ep-bulk .wh-line{padding-top:10px}
+.ep-bulk .wh-line input{flex:1 1 185px}
+.ep-toolbar{display:flex;flex-wrap:wrap;gap:7px 14px;align-items:center;margin-top:4px}
+.wh-modal .ep-toolbar label{display:flex;align-items:center;gap:9px}
+.ep-toolbar label input#epFee{max-width:112px;margin:0}
+.ep-pages{margin:14px 0 10px;scroll-margin-top:12px}
+.wh-modal .ep-pages button{min-height:32px;padding:6px 9px}
+#epGrid{display:grid;gap:12px;align-items:start}
+#epGrid.ep-ff{grid-template-columns:repeat(auto-fill,minmax(min(285px,100%),1fr))}
+.ep-item{display:grid;gap:10px;min-width:0;padding:13px;border:1px solid var(--line);background:var(--card);border-radius:16px;scroll-margin-top:10px;overflow-wrap:anywhere}
+.ep-item.ep-selected{border-color:#128eb0;box-shadow:inset 0 0 0 1px #128eb0}
+.ep-item.ep-error{border-color:#dd8737}
+.ep-top,.ep-result{display:flex;align-items:center;gap:6px 10px;flex-wrap:wrap;justify-content:space-between;font-size:13px}
+.ep-top b{color:var(--wh-tint)}
+.ep-top button.ep-drop{padding:4px 7px;min-height:28px;font-size:12px;color:var(--danger)}
+.ep-content{display:grid;gap:12px;min-width:0}
+.ep-reg .ep-content{grid-template-columns:minmax(166px,24%) minmax(0,1fr)}
+.ep-media{min-width:0;display:flex;flex-direction:column;gap:8px}
+.ep-ff .ep-form{grid-template-columns:repeat(2,minmax(0,1fr))}
+.ep-pics{display:grid;gap:6px;grid-template-columns:repeat(3,minmax(0,1fr));max-height:255px;overflow:auto}
+.ep-thumb:first-child{grid-column:1/-1}
+.ep-thumb{position:relative;min-width:0;aspect-ratio:1.9;background:#071724;border-radius:10px}
+.ep-thumb:not(:first-child){aspect-ratio:1.28}
+.wh-modal button.ep-cover{position:absolute;inset:0;border:0;background:transparent;width:100%;height:100%;padding:0}
+.ep-cover img{width:100%;height:100%;display:block;object-fit:contain}
+.ep-cover small{position:absolute;top:5px;left:5px;padding:3px 5px;font-size:10px;border-radius:5px;color:#ccf4ff;background:#081929e0}
+.ep-thumb:not(:first-child) small{display:none}
+.wh-modal button.ep-x{position:absolute;top:4px;right:4px;min-height:26px;min-width:26px;padding:0;font:bold 17px system-ui;background:#061728dc;color:white;border:0;border-radius:8px}
+.wh-modal button.ep-x:hover{background:#a23b3b}
+.wh-modal .ep-match button,.wh-modal button.ep-add{min-height:32px;padding:6px 8px;font-size:12px;color:var(--wh-tint);background:var(--wh-soft)}
+.ep-match{display:flex;flex-wrap:wrap;gap:4px}
+.ep-result{font-size:12px;color:var(--sub);border-top:1px solid var(--line);padding-top:10px}
+.ep-error .ep-result span,.wh-modal .ep-confirm{color:var(--danger)}
+.wh-modal button.ep-approve[aria-pressed=true]{background:#116752;color:white;border-color:transparent}
+.ep-item.ep-saved{background:var(--wh-soft);color:var(--ok);font-weight:650;font-size:13px}
+.wh-modal:has(.ep-toolbar,.ep-fields) .wh-foot{z-index:5;box-shadow:0 -10px 12px -12px #0004}
+.wh-modal .bad-photo{outline:2px solid var(--danger)}
+@media(max-width:820px){
+ .ep-fields,.ep-form{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .ep-reg .ep-content{grid-template-columns:minmax(140px,28%) minmax(0,1fr)}
+}
+@media(max-width:590px){
+ .ep-reg .ep-content{grid-template-columns:1fr}
+ .ep-dropzone{gap:6px;padding:10px}
+ .ep-dropzone img{width:110px}
+ .ep-dropzone>div{flex-basis:calc(100% - 125px)}
+ .ep-toolbar{gap:8px}
+ .ep-toolbar label{flex-wrap:wrap}
+ .ep-toolbar label input#epFee{width:90px}
+ .ep-item{padding:10px}
+ .wh-modal .ep-pages button{padding:6px 10px}
+ .wh-modal :is(.ep-fields,.ep-form) input:not([type=checkbox]){font-size:16px;padding:9px 8px}
+ .wh-modal .ep-actions{gap:6px}.wh-modal .ep-actions button{font-size:11.5px;padding:7px}
+ .ep-actions #rgReview{margin-left:0}
+ .wh-modal .wh-foot span{max-width:100%;font-size:12px}
+}
+#rgHint{font:600 12px/1.4 var(--ff-body,system-ui);color:var(--wh-tint);margin:10px 0}
+.ep-match{max-height:115px;overflow:auto}
+.wh-modal:has(.ep-toolbar,.ep-fields) .wh-heading{position:sticky;top:-1px;z-index:6;background:var(--card);padding:6px 0}
+.wh-modal:has(.ep-toolbar) .ep-pages{scroll-margin-top:58px}
+.wh-modal .ep-item .ep-match button{white-space:normal;overflow-wrap:anywhere}
+.ep-item:focus-within{border-color:var(--edit)}
